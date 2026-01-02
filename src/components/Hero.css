@@ -1,0 +1,125 @@
+.lp-hero {
+  padding: 4rem 0 2rem;
+}
+.lp-hero-inner {
+  display: grid;
+  grid-template-columns: 1fr 560px;
+  gap: 2.25rem;
+  align-items: center;
+  /* full-bleed: let the background show through */
+  background: transparent;
+  border-radius: 0;
+  padding: 3.5rem 6rem;
+  position: relative;
+  width: 100%;
+  max-width: none; /* override .lp-container constraint so this element can full-bleed */
+  margin: 0; /* ensure it spans the full width */
+}
+.lp-hero-inner::after {
+  content: '';
+  position: absolute;
+  right: -120px;
+  bottom: -40px;
+  width: 420px;
+  height: 180px;
+  background: radial-gradient(closest-side at 10% 40%, rgba(92,75,255,0.18), transparent 30%), radial-gradient(closest-side at 80% 60%, rgba(92,75,255,0.08), transparent 30%);
+  border-radius: 40% 40% 0 0;
+  transform: rotate(-6deg);
+  filter: blur(18px);
+}
+.lp-hero-left h1 {
+  font-size: 3.4rem;
+  margin: 0.2rem 0 1rem;
+  color: #2b1162;
+  line-height: 1.02;
+  letter-spacing: 0.6px;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+.lp-hero-left .eyebrow {
+  color: #4a2fff;
+  font-size: 0.95rem;
+  margin: 0 0 0.5rem 0;
+  font-weight: 800;
+}
+.lp-hero-left p {
+  color: #6b6b7a;
+  max-width: 45ch;
+  margin-bottom: 1.25rem;
+}
+.hero-ctas .primary {
+  background: linear-gradient(90deg,#5b4bff,#7c65ff);
+  color: #fff;
+  border: none;
+  padding: 0.85rem 1.4rem;
+  border-radius: 999px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 12px 36px rgba(91,75,255,0.18);
+}
+.lp-hero-right img {
+  width: 100%;
+  max-width: 560px;
+  display: block;
+  transform: translateY(4%);
+}
+
+/* Ensure the SVG illustration scales nicely and can receive a subtle tint */
+.hero-illu {
+  width: 100%;
+  height: auto;
+  display: block;
+  max-width: 560px;
+}
+.hero-svg { width: 100%; height: auto; }
+.hero-illu-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Optionally tint the SVG to match the site gradient by applying a soft multiply */
+.hero-illu-wrap .hero-svg { mix-blend-mode: multiply; opacity: 0.98; }
+
+/* Hero entrance animations */
+.hero-title { opacity: 0; transform: translateY(6px); }
+.hero-ctas .primary { transform: translateY(6px); opacity: 0; }
+.hero-illu { opacity: 0; transform: translateY(14px) scale(0.995); filter: drop-shadow(0 20px 40px rgba(19,23,61,0.14)); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-title{
+    animation: fadeUp 620ms cubic-bezier(.2,.9,.2,1) 120ms forwards;
+  }
+  .hero-ctas .primary{
+    animation: fadeUp 720ms cubic-bezier(.2,.9,.2,1) 260ms forwards;
+  }
+  .hero-illu{
+    animation: popIn 820ms cubic-bezier(.2,.9,.2,1) 360ms forwards;
+  }
+}
+
+@keyframes fadeUp {
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes popIn {
+  0% { opacity: 0; transform: translateY(16px) scale(0.98); }
+  60% { transform: translateY(-6px) scale(1.02); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Wave */
+.hero-wave { position: absolute; left: 0; right: 0; bottom: -34px; width: 120%; height: 72px; transform: translateX(-6%); }
+
+/* Focus visibility & interaction */
+.hero-ctas .primary:focus-visible { outline: none; box-shadow: 0 0 0 6px rgba(91,75,255,0.16); }
+
+@media (max-width: 920px) {
+  .hero-title { font-size: 2.4rem; }
+}
+
+@media (max-width: 920px) {
+  .lp-hero-inner { grid-template-columns: 1fr; padding: 2rem; }
+  .lp-hero-right { order: -1; text-align: center; margin-bottom: 1.25rem }
+  .lp-hero-right img { max-width: 380px; margin: 0 auto; }
+  .lp-hero-left h1 { font-size: 2.4rem; }
+}

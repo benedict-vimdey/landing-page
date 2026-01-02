@@ -1,0 +1,101 @@
+:root {
+  --bg-start: #7C65FF;
+  --bg-end: #5B4BFF;
+  --card-bg: #ffffff;
+}
+
+
+.body-landing {
+  /* full-bleed background that spans the viewport */
+  min-height: 100vh;
+  width: 100%;
+  background: radial-gradient(circle at 10% 10%, rgba(124,101,255,0.12), transparent 12%), linear-gradient(135deg, var(--bg-start) 0%, var(--bg-end) 100%);
+  /* allow this block to stretch inside the body flex container */
+  align-self: stretch;
+  display: block;
+  padding: 0; /* let inner sections manage spacing */
+}
+
+.lp-page {
+  width: 100%;
+  max-width: none; /* allow full width */
+  padding: 0; /* avoid centering constrains */
+}
+
+.lp-card {
+  background: linear-gradient(180deg, rgba(255,255,255,0.98), rgba(255,255,255,0.96));
+  border-radius: 0; /* full-bleed, no rounded corners */
+  padding: 0; /* let sections control their own padding */
+  box-shadow: none; /* remove central shadow */
+  position: relative;
+  overflow: visible;
+  /* Fill the viewport so the app expands fully */
+  min-height: 100vh;
+}
+
+/* Make the main card span the full viewport height on large screens */
+.lp-card.full-height { min-height: 100vh; }
+
+/* Keep the main card visually consistent with hero height on large screens */
+.lp-card { min-height: 520px; }
+
+/* Typography scale & accessible defaults */
+:root {
+  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  --type-scale-h1: 3.4rem;
+  --type-scale-body: 1rem;
+}
+
+body, .lp-card, .lp-page { font-family: var(--font-sans); color: #222B3A; }
+
+/* Utility: subtle interactive focus ring */
+:focus { outline: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: 0s !important; transition-duration: 0s !important; }
+}
+
+/* Page main and grids (used by subpages) */
+.page-main {
+  /* match the visual spacing of the Hero area inside the card */
+  padding: 0; /* card already provides outer padding */
+  max-width: 100%;
+  margin: 0 auto;
+  min-height: 420px; /* keep a similar visual height to the hero */
+  display: flex;
+  align-items: center;
+}
+.page-main .page-inner {
+  width: 100%;
+  max-width: 920px; /* keep content width similar to hero left column */
+  margin: 0 auto;
+  padding: 1.25rem 0 1.5rem;
+}
+.page-main h2 { font-size: clamp(1.6rem, 2.6vw, 2.0rem); margin-bottom: 0.5rem; }
+.page-main .lead { color: #52546b; margin-bottom: 1.25rem; }
+.page-grid { display: grid; gap: 1.35rem; grid-template-columns: 1fr 1fr; align-items: start }
+.pricing-grid { grid-template-columns: repeat(3,1fr); }
+.card.plan { background: #fff; border-radius: 12px; padding: 1.25rem; box-shadow: 0 8px 20px rgba(11,17,32,0.04); }
+.card.plan .price { font-weight: 800; margin-top: 0.5rem; }
+.course-grid h3 { margin-top:0 }
+.contact-grid { align-items: start; }
+.contact-form label { display: block; margin-bottom: 0.85rem; }
+.contact-form input, .contact-form textarea { width: 100%; padding: 0.6rem; border-radius: 8px; border: 1px solid #e6e9ff; }
+.contact-form .primary { margin-top: 0.6rem; }
+
+@media (max-width: 920px) {
+  .page-main { min-height: auto; }
+  .page-inner { padding: 1rem 0; }
+  .page-grid { grid-template-columns: 1fr; }
+  .pricing-grid { grid-template-columns: 1fr; }
+  .page-main h2 { font-size: 1.6rem; }
+  .hero-wave { display: none; }
+  .lp-card { min-height: auto; }
+}
+
+@media (max-width: 480px) {
+  .page-main { padding: 2.25rem 0.75rem; }
+  .lp-nav { gap: 0.85rem; }
+}
+
+.lp-container { max-width: 1200px; margin: 0 auto; }
